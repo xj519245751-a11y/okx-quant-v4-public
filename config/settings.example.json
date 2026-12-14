@@ -1,0 +1,21 @@
+{
+  "leverage_min": 2,
+  "leverage_max": 3,
+  "trading_direction": "both",
+  "auto_trading": false,
+  "require_manual_confirmation": true,
+  "volume_ratio_min": 0.8,
+  "volume_ratio_strong": 1.2,
+  "require_4h_confirmation": true,
+  "min_signal_score": 80,
+  "pullback_max_distance_pct": 1.2,
+  "long_rsi_min": 45,
+  "long_rsi_max": 65,
+  "short_rsi_min": 35,
+  "short_rsi_max": 55,
+  "exclude_symbols": [],
+  "exclude_bases": [],
+  "min_turnover_24h_usdt": 2000000,
+  "top_markets": 100,
+  "ohlcv_limit": 120
+}
