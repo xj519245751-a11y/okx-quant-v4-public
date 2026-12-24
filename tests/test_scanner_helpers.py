@@ -33,10 +33,17 @@ class ScannerHelperTests(unittest.TestCase):
             self.assertEqual([row[0] for row in result], [0, 240_000])
             self.assertEqual(result[0][4], 1.6)
 
-    def test_turnover_prefers_quote_volume(self):
-        ticker = {'last': 10, 'info': {'volCcyQuote24h': '12345'}}
-        for scanner in SCANNERS:
-            self.assertEqual(scanner.get_turnover(ticker, {'contractSize': 1}), 12345.0)
+    def test_okx_turnover_prefers_quote_volume(self):
+        ticker = {'last': 10, 'info': {'volCcyQuote24h': '12345', 'volCcy24h': '100'}}
+        self.assertEqual(okx.get_turnover(ticker, {'contractSize': 1}), 12345.0)
+
+    def test_binance_turnover_prefers_quote_volume(self):
+        ticker = {'last': 10, 'quoteVolume': '12345', 'baseVolume': 100}
+        self.assertEqual(binance.get_turnover(ticker, {'contractSize': 1}), 12345.0)
+
+    def test_binance_turnover_uses_raw_quote_volume_when_normalized_missing(self):
+        ticker = {'last': 10, 'info': {'quoteVolume': '12345', 'volume': '100'}}
+        self.assertEqual(binance.get_turnover(ticker, {'contractSize': 1}), 12345.0)
 
 if __name__ == '__main__':
     unittest.main()
